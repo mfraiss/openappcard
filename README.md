@@ -30,8 +30,7 @@ These seven fields are required. Everything else is optional: deputy, maintainer
 | [spec/SPEC-0.1.md](spec/SPEC-0.1.md) | The specification |
 | [schema/appcard-0.1.schema.json](schema/appcard-0.1.schema.json) | JSON Schema to check a card |
 | [examples/](examples) | Valid cards, and broken ones for testing |
-| [tools/validate.mjs](tools/validate.mjs) | Checks cards |
-| [tools/card.mjs](tools/card.mjs) | Draws a card as a web page |
+| [bin/](bin), [lib/](lib) | The `openappcard` command |
 
 ## Try it
 
@@ -39,9 +38,23 @@ Needs Node.js 20 or newer.
 
 ```bash
 npm install
-npm test
-node tools/validate.mjs examples/valid/full.yaml
-node tools/card.mjs examples/valid/full.yaml card.html
+npm link
+
+openappcard init            # create a card by answering a few questions
+openappcard check           # check the card in this folder
+openappcard show            # draw the card as a web page
+openappcard scan ~/projects # find apps and show which need attention
+```
+
+`scan` only reads. `init` suggests what it finds in your files, asks a person for the rest and never overwrites a card. `init --draft` prints the findings without writing anything, which is useful for AI tools.
+
+```text
+ORPHANED    stock-planner     Ben Muster · specially protected data
+NO CARD     old-dashboard
+REVIEW DUE  holiday-planner   Anna Beispiel · since 2026-07-10
+ok          invoice-checker   Anna Beispiel
+
+4 apps: 1 orphaned, 1 no card, 1 review due, 1 ok
 ```
 
 ## What a card is not

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validate } from './validate.mjs';
+import { validate } from '../lib/validate.mjs';
 
 for (const kind of ['valid', 'invalid']) {
   const dir = new URL(`../examples/${kind}/`, import.meta.url);

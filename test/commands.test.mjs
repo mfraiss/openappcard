@@ -1,0 +1,78 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { draft, init, readCategories } from '../lib/init.mjs';
+import { webAddress } from '../lib/project.mjs';
+import { render } from '../lib/render.mjs';
+import { nextReview, reviewDue } from '../lib/review.mjs';
+import { scan } from '../lib/scan.mjs';
+import { validate } from '../lib/validate.mjs';
+
+const tree = (files) => { const root = fs.mkdtempSync(path.join(os.tmpdir(), 'oac-')); for (const [f, t] of Object.entries(files)) { const p = path.join(root, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); } return root; };
+const card = (o = {}) => { const v = { status: 'active', last_review: '2026-12-01', pd: '[]', ...o }; return `appcard: "0.1"\nname: Test\npurpose: Test\nowner: {name: Ann, contact: a@example.com}\nstatus: ${v.status}\nlast_review: "${v.last_review}"\ndata: {personal_data: ${v.pd}}\n`; };
+const answers = (...list) => async () => { if (!list.length) throw new Error('asked too much'); return list.shift(); };
+
+test('next review uses the last day of a shorter month', () => {
+  assert.equal(nextReview({ last_review: '2026-08-31' }), '2027-02-28');
+  assert.equal(nextReview({ last_review: '2026-11-10', review_every_months: 3 }), '2027-02-10');
+});
+test('a review is due only after its day, and not for retired apps', () => {
+  const c = { last_review: '2026-06-17', status: 'active' };
+  assert.equal(reviewDue(c, '2026-12-17'), false);
+  assert.equal(reviewDue(c, '2026-12-18'), true);
+  assert.equal(reviewDue({ ...c, status: 'retired' }, '2027-12-18'), false);
+});
+test('remote addresses lose user names and tokens', () => {
+  assert.equal(webAddress('git@github.com:me/app.git'), 'https://github.com/me/app');
+  assert.equal(webAddress('https://user:secret@example.com/me/app.git'), 'https://example.com/me/app');
+  assert.equal(webAddress('C:/somewhere/app'), '');
+});
+test('categories can be given as numbers, names, none or unknown', () => {
+  assert.deepEqual(readCategories('1, 4'), ['contact', 'financial']);
+  assert.deepEqual(readCategories('special contact'), ['special', 'contact']);
+  assert.deepEqual(readCategories('none'), []);
+  assert.equal(readCategories('unknown'), 'unknown');
+  assert.equal(readCategories('1, 99'), null);
+  assert.equal(readCategories('0'), null);
+  assert.equal(readCategories('yes'), null);
+});
+test('scan finds every state and skips parts and installed packages', () => {
+  const root = tree({
+    'ok/package.json': '{}', 'ok/APPCARD.yaml': card(), 'ok/web/package.json': '{}', 'ok/node_modules/x/package.json': '{}',
+    'bare/package.json': '{}', 'late/APPCARD.yaml': card({ last_review: '2025-01-01' }), 'lost/APPCARD.yaml': card({ status: 'orphaned', pd: '[special]' }),
+    'gone/APPCARD.yaml': card({ status: 'retired', last_review: '2020-01-01' }), 'broken/APPCARD.yaml': 'name: [', 'wrong/appcard.yml': card(), 'wrong/package.json': '{}',
+    'group/mono/package.json': '{}', 'group/mono/apps/one/APPCARD.yaml': card({ pd: 'unknown' }), 'notes/readme.txt': 'no app',
+  });
+  const got = Object.fromEntries(scan(root, { day: '2026-12-17' }).map((a) => [a.path, a.state]));
+  assert.deepEqual(got, { lost: 'orphaned', broken: 'invalid', wrong: 'invalid', bare: 'no-card', 'group/mono': 'no-card', late: 'review-due', 'group/mono/apps/one': 'ok', ok: 'ok', gone: 'retired' });
+});
+test('init asks, writes a valid card and never overwrites', async () => {
+  const root = tree({ 'package.json': JSON.stringify({ name: 'lunch', description: 'Collects lunch orders.', scripts: { dev: 'x' } }), 'CLAUDE.md': '' });
+  const out = [], say = (t) => out.push(t);
+  const file = await init(root, { day: '2026-12-17', say, ask: answers('', '', 'Ann', 'a@example.com', 'Ben', 'b@example.com', 'Office', '', 'live', 'active', 'maybe', '1 4', 'y') });
+  const text = fs.readFileSync(file, 'utf8'), { card: c, errors } = validate(text);
+  assert.deepEqual(errors, []);
+  assert.match(text, /appcard: "0\.1"/); assert.match(text, /last_review: "2026-12-17"/);
+  assert.deepEqual([c.name, c.purpose, c.deputy.name, c.run.start, c.built_with, c.data.personal_data], ['lunch', 'Collects lunch orders.', 'Ben', 'npm run dev', ['Claude Code'], ['contact', 'financial']]);
+  assert.equal('approval' in c || 'compliance' in c || 'if_it_stops' in c, false);
+  assert.equal(await init(root, { say, ask: answers() }), null);
+  assert.equal(fs.readFileSync(file, 'utf8'), text);
+});
+test('init writes nothing without a clear yes', async () => {
+  const root = tree({ 'package.json': '{}' });
+  assert.equal(await init(root, { say: () => {}, ask: answers('App', 'Does things', 'Ann', 'a@example.com', '', '', '', '', 'none', '') }), null);
+  assert.deepEqual(fs.readdirSync(root), ['package.json']);
+});
+test('a draft does not guess owner, status or data', () => {
+  const d = draft(tree({ 'index.html': '' }));
+  assert.doesNotMatch(d, /^(owner|status|last_review|data|approval|compliance|purpose):/m);
+  assert.ok(validate(d).errors.length);
+});
+test('the web page escapes what a card contains', () => {
+  const { card: c, errors } = validate(card().replace('name: Test', 'name: "<img src=x onerror=alert(1)>"'));
+  assert.deepEqual(errors, []);
+  assert.doesNotMatch(render(c, '2026-12-17'), /<img/);
+});
+test('an overdue card says so', () => assert.match(render(validate(card({ last_review: '2025-01-01' })).card, '2026-12-17'), /Overdue since/));
