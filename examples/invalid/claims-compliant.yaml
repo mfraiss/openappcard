@@ -2,13 +2,13 @@ appcard: "0.1"
 name: Lunch Planner
 purpose: Collects lunch orders for the Graz office.
 owner:
-  name: Anna Beispiel
+  name: Anna Miller
   contact: anna@example.com
 status: active
 last_review: "2026-12-17"
 data:
   personal_data: [contact]
 compliance:
-  checked_by: Eva Recht
+  checked_by: Eva Stone
   checked_date: "2026-10-01"
   cra: compliant

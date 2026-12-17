@@ -7,16 +7,16 @@ department: Accounting
 category: automation
 
 entity:
-  name: Example GmbH
+  name: Example Ltd
   type: corporate
 owner:
-  name: Anna Beispiel
+  name: Anna Miller
   contact: anna@example.com
 maintainer:
-  name: Chris Technik
+  name: Chris Reed
   contact: chris@example.com
 deputy:
-  name: Ben Muster
+  name: Ben Carter
   contact: ben@example.com
 
 users: 4 people
@@ -28,11 +28,11 @@ last_review: "2026-11-10"
 review_every_months: 6
 
 approval:
-  name: Dana Leitung
+  name: Dana Brooks
   contact: dana@example.com
   date: "2026-10-01"
 compliance:
-  checked_by: Eva Recht
+  checked_by: Eva Stone
   checked_date: "2026-10-01"
   nis2: relevant
   dora: not-relevant

@@ -1,0 +1,22 @@
+appcard: "0.1"
+
+name: Stock Planner
+purpose: Shows which parts run out soon and what to reorder.
+
+department: Warehouse
+category: dashboard
+
+owner:
+  name: Liam Foster
+  contact: liam@example.com
+
+if_it_stops: Nobody knows for sure. The morning order may depend on it.
+
+status: orphaned
+last_review: "2026-08-20"
+
+data:
+  reads: [Warehouse database]
+  personal_data: []
+
+built_with: [Lovable]

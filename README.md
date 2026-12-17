@@ -6,6 +6,10 @@
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="spec/SPEC-0.1.md">Specification</a> · <a href="examples/valid/full.yaml">Full example</a> · <a href="#questions">Questions</a></p>
 
+<p align="center"><img src="docs/three-cards.png" alt="Three app cards. Invoice Checker is active, Anna Miller decides, next review 10 May 2027. Applicant Sorter handles specially protected data and its review was due on 2 September 2026. Stock Planner is orphaned: nobody decides, the last known owner is Liam Foster." width="100%"></p>
+
+<p align="center"><b>One is fine. One is overdue. One has nobody.</b><br>You can see it at a glance, and so can everyone else.<br><sub>Drawn from <a href="examples/valid/full.yaml">invoice checker</a>, <a href="examples/valid/applicant-sorter.yaml">applicant sorter</a> and <a href="examples/valid/stock-planner.yaml">stock planner</a>.</sub></p>
+
 ---
 
 ## Quick test: which apps run in your company, and who answers for them?
@@ -40,7 +44,7 @@ appcard: "0.1"
 name: Invoice Checker
 purpose: Compares supplier invoices with orders and reports differences.
 owner:
-  name: Anna Beispiel
+  name: Anna Miller
   contact: anna@example.com
 status: active
 last_review: "2026-12-17"
@@ -123,10 +127,10 @@ This is where it gets interesting. Point `scan` at the folder where your project
 ```text
 $ openappcard scan ~/projects
 
-ORPHANED    stock-planner    Ben Muster · specially protected data
+ORPHANED    stock-planner     Liam Foster
 NO CARD     old-dashboard
-REVIEW DUE  holiday-planner  Anna Beispiel · since 2026-07-10
-ok          invoice-checker  Anna Beispiel
+REVIEW DUE  applicant-sorter  Grace Turner · since 2026-09-02 · specially protected data
+ok          invoice-checker   Anna Miller
 
 4 apps: 1 orphaned, 1 no card, 1 review due, 1 ok
 ```

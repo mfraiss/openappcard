@@ -1,0 +1,29 @@
+appcard: "0.1"
+
+name: Applicant Sorter
+purpose: Summarises job applications and sorts them for the first interview.
+
+department: Human Resources
+category: assistant
+
+owner:
+  name: Grace Turner
+  contact: grace@example.com
+deputy:
+  name: Ben Carter
+  contact: ben@example.com
+
+users: 3 people
+if_it_stops: Applicants wait about a week longer for an answer.
+
+status: active
+last_review: "2026-03-02"
+
+compliance:
+  ai-act: unknown
+
+data:
+  reads: [Careers mailbox]
+  personal_data: [contact, employment, special]
+
+built_with: [Codex]
