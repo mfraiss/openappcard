@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { draft, init, readCategories } from '../lib/init.mjs';
-import { webAddress } from '../lib/project.mjs';
+import { mayBeServed, webAddress } from '../lib/project.mjs';
 import { render } from '../lib/render.mjs';
 import { nextReview, reviewDue } from '../lib/review.mjs';
 import { scan } from '../lib/scan.mjs';
@@ -28,6 +28,11 @@ test('remote addresses lose user names and tokens', () => {
   assert.equal(webAddress('git@github.com:me/app.git'), 'https://github.com/me/app');
   assert.equal(webAddress('https://user:secret@example.com/me/app.git'), 'https://example.com/me/app');
   assert.equal(webAddress('C:/somewhere/app'), '');
+});
+test('a site that serves its root folder gets a warning until the card is excluded', () => {
+  assert.equal(mayBeServed(tree({ 'index.html': '' })), true);
+  assert.equal(mayBeServed(tree({ 'index.html': '', '.vercelignore': 'test\r\nAPPCARD.yaml\r\n' })), false);
+  assert.equal(mayBeServed(tree({ 'package.json': '{}' })), false);
 });
 test('categories can be given as numbers, names, none or unknown', () => {
   assert.deepEqual(readCategories('1, 4'), ['contact', 'financial']);

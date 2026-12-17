@@ -132,6 +132,7 @@ An orphaned app becomes `active` again when a new owner is entered, or it become
 ## 8. Security and privacy
 
 - A card MUST NOT contain passwords, keys or tokens.
+- If the root folder of an app is served to the public, as with many static websites, the card MUST be excluded from publishing. Most hosts have a file for this, such as `.vercelignore`.
 - A card contains names and contacts. In a public repository, use a shared address as the contact.
 - A card is a statement by its owner, not proof. Tools SHOULD NOT present it as a security check or a data protection review.
 
