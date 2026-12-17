@@ -45,7 +45,7 @@
     "NOTICE"
   ],
   "scripts": {
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test test/commands.test.mjs test/validate.test.mjs",
     "prepublishOnly": "npm test"
   },
   "dependencies": {
