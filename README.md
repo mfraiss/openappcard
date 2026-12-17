@@ -6,7 +6,7 @@
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="spec/SPEC-0.1.md">Specification</a> · <a href="examples/valid/full.yaml">Full example</a> · <a href="#questions">Questions</a></p>
 
-<p align="center"><img src="docs/three-cards.png" alt="Three app cards. Invoice Checker is active, Anna Miller decides, next review 10 May 2027. Applicant Sorter handles specially protected data and its review was due on 2 September 2026. Stock Planner is orphaned: nobody decides, the last known owner is Liam Foster." width="100%"></p>
+<p align="center"><img src="docs/three-cards.png" alt="Three app cards. Invoice Checker is active, Anna Miller decides, it costs 45 EUR and 2 hours a month, next review 10 May 2027. Applicant Sorter handles specially protected data and its review was due on 2 September 2026. Stock Planner is orphaned: nobody decides, the last known owner is Liam Foster, and it still costs 80 EUR a month." width="100%"></p>
 
 <p align="center"><b>One is fine. One is overdue. One has nobody.</b><br>You can see it at a glance, and so can everyone else.<br><sub>Drawn from <a href="examples/valid/full.yaml">invoice checker</a>, <a href="examples/valid/applicant-sorter.yaml">applicant sorter</a> and <a href="examples/valid/stock-planner.yaml">stock planner</a>.</sub></p>
 
@@ -63,7 +63,7 @@ That's a complete card. It answers the questions everybody asks too late:
 
 Add more when it helps, and the same file becomes a full handover:
 
-<p align="center"><img src="docs/full-card.png" alt="An app card drawn from the file: name, purpose, the people responsible, approval, what happens if it stops, data about people, laws, next review and how to run it" width="620"></p>
+<p align="center"><img src="docs/full-card.png" alt="An app card drawn from the file: name, purpose, the people responsible, approval, what happens if it stops, costs, data about people, laws, next review and how to run it" width="620"></p>
 
 ## Why a file?
 
@@ -88,6 +88,8 @@ The logo is the whole idea in one picture. An app card stays open until a person
 <td align="center" width="25%"><img src="brand/state-retired.svg" width="84" alt="Pale card"><br><b><code>retired</code></b><br>Switched off, kept as a record</td>
 </tr>
 </table>
+
+An orphaned app rarely costs nothing. Building with AI is cheap and fast, but hosting, licences, AI usage and someone's time keep adding up every month. That's why a card can say what the app `costs` to keep running. A rough number is enough.
 
 Cards don't stay true by themselves. That's why each one carries the date of its last review. After six months, or any period up to twelve that you choose, it is due again. One question is enough: *is everything on this card still correct?*
 
@@ -131,16 +133,17 @@ This is where it gets interesting. Point `scan` at the folder where your project
 ```text
 $ openappcard scan ~/projects
 
-ORPHANED    stock-planner     Liam Foster
+ORPHANED    stock-planner     Liam Foster · 80 EUR a month
 NO CARD     old-dashboard
-EXPIRED     party-signup      Maya Cole · was needed until 2026-08-31 · specially protected data
-REVIEW DUE  applicant-sorter  Grace Turner · since 2026-09-02 · specially protected data
-ok          invoice-checker   Anna Miller
+EXPIRED     party-signup      Maya Cole · was needed until 2026-08-31 · specially protected data · 20 EUR a month
+REVIEW DUE  applicant-sorter  Grace Turner · since 2026-09-02 · specially protected data · 60 EUR and 1 hour a month
+ok          invoice-checker   Anna Miller · 45 EUR and 2 hours a month
 
 5 apps: 1 orphaned, 1 no card, 1 expired, 1 review due, 1 ok
+Apps that are orphaned or expired cost 100 EUR a month.
 ```
 
-Whatever needs a human comes first. `scan` only reads. It changes nothing and sends nothing anywhere.
+Whatever needs a human comes first, and the last line shows what it costs you to look away. `scan` only reads. It changes nothing and sends nothing anywhere.
 
 Want to make it a habit? `openappcard scan --strict` fails if an app has no card or a broken one, so it fits into an automated check. `--json` gives you the result for your own tools.
 
@@ -156,7 +159,8 @@ Read the code and fill in only what you can actually see: name, purpose,
 how it starts, where it runs, which systems it reads from and writes to.
 Leave out what you do not know. Do not guess.
 
-Then ask me for the owner, the status and the kinds of personal data.
+Then ask me for the owner, the status, the kinds of personal data
+and the monthly costs.
 Do not fill in or suggest approval or compliance.
 Never write passwords or keys into the card.
 Show me the card before you save it.
@@ -176,6 +180,7 @@ Seven fields are required. Everything else is optional, so a small tool gets a s
 | Which data about people? | `data.personal_data`, nine plain categories, `[]` for none, `unknown` if nobody has checked | required |
 | How often is it checked? | `review_every_months` | optional |
 | Is it only needed for a while? | `expires`, the last day it is meant to be used | optional |
+| What does it cost to keep running? | `costs` with `per_month`, `currency` and `hours_per_month` | optional |
 | Who else is involved? | `maintainer` repairs, `deputy` steps in, `entity` holds the rights | optional |
 | Where does it belong? | `department`, `category`, `users` | optional |
 | What if it is gone tomorrow? | `if_it_stops`, often the most revealing line on the card | optional |
@@ -235,6 +240,13 @@ Because "the team" doesn't pick up the phone. One name makes it clear who decide
 <br>
 
 Then you have found an orphaned app, and that is a success. Set the status to `orphaned`, keep the last known owner and look for a new one. If nobody wants it, you have a good reason to switch it off.
+</details>
+
+<details>
+<summary><b>Which costs belong on the card?</b></summary>
+<br>
+
+What the app costs to keep running each month: hosting, licences, AI usage, and the hours someone spends on it. Leave out what it cost to build, because that money is gone and doesn't help you decide. Hours stay hours, so that a card never reveals what people earn.
 </details>
 
 <details>

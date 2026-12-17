@@ -43,6 +43,9 @@ A **date** is a quoted string in the form `"YYYY-MM-DD"` (ISO 8601).
 | `expires` | date | Last day the app is meant to be used. For apps needed only for a limited time, see section 6 |
 | `users` | string | Who uses the app |
 | `if_it_stops` | string | What happens if the app is gone tomorrow |
+| `costs.per_month` | number | What the app costs to keep running per month, such as hosting, licences and AI usage |
+| `costs.currency` | string | Currency of `costs.per_month` in three letters (ISO 4217), such as `EUR` |
+| `costs.hours_per_month` | number | Hours people spend per month on keeping the app running |
 | `created` | date | Day the app was first used |
 | `source` | string | Where the code is kept |
 | `built_with` | list of strings | Tools used to build the app |
@@ -71,6 +74,8 @@ If several fit, the main purpose counts.
 An **entity** has a `name` and a `type`, both required. The type is `corporate` for a company or other organisation, or `personal` for a private person. Apps used in a company SHOULD have an `entity`.
 
 Each role answers one question: the `entity` holds the rights, the `owner` decides, the `maintainer` repairs, the `deputy` steps in. One person MAY have several roles.
+
+**Costs** are rough estimates for keeping the app running, not for building it. `costs.per_month` and `costs.currency` are only valid together. `0` means that the app causes no extra costs, and a missing field means that nobody has entered them. Hours MUST NOT be converted into money on the card, because that could reveal what people earn. The owner confirms the costs with every review.
 
 Own fields MUST start with `x-`, for example `x-cost-center`.
 
@@ -127,6 +132,7 @@ An orphaned app becomes `active` again when a new owner is entered, or it become
 
 - A tool MUST NOT change `owner`, `status`, `last_review`, `expires` or `data.personal_data` without a person confirming it.
 - A tool MUST NOT fill in or suggest `approval` or `compliance`. Only people do.
+- A tool MUST NOT guess `costs`. It MAY suggest them from a bill or a price list, and a person confirms them. If it adds up costs, it MUST keep currencies apart.
 - A tool MUST NOT present a card as proof that an app complies with a law.
 - A tool that drafts a card from code MUST leave out what it does not know instead of guessing.
 - A reader MUST ignore fields it does not know. A validator SHOULD report them.
@@ -136,7 +142,7 @@ An orphaned app becomes `active` again when a new owner is entered, or it become
 
 - A card MUST NOT contain passwords, keys or tokens.
 - If the root folder of an app is served to the public, as with many static websites, the card MUST be excluded from publishing. Most hosts have a file for this, such as `.vercelignore`.
-- A card contains names and contacts. In a public repository, use a shared address as the contact.
+- A card contains names and contacts. In a public repository, use a shared address as the contact, and leave out `costs` if they are confidential.
 - A card is a statement by its owner, not proof. Tools SHOULD NOT present it as a security check or a data protection review.
 
 ## 9. Relation to Backstage
@@ -152,7 +158,7 @@ A card can be converted to a Backstage `catalog-info.yaml`:
 | `status: active` or `orphaned` | `spec.lifecycle: production` |
 | `status: retired` | `spec.lifecycle: deprecated` |
 
-`entity`, `maintainer`, `deputy`, `last_review`, `expires`, `data.personal_data` and `if_it_stops` have no direct counterpart.
+`entity`, `maintainer`, `deputy`, `last_review`, `expires`, `costs`, `data.personal_data` and `if_it_stops` have no direct counterpart.
 
 ## 10. Versions
 

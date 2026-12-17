@@ -15,6 +15,10 @@ deputy:
 
 users: 3 people
 if_it_stops: Applicants wait about a week longer for an answer.
+costs:
+  per_month: 60
+  currency: EUR
+  hours_per_month: 1
 
 status: active
 last_review: "2026-03-02"

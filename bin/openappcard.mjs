@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
 import { parseArgs } from 'node:util';
+import { totalText } from '../lib/costs.mjs';
 import { draft, init } from '../lib/init.mjs';
 import { CARD } from '../lib/project.mjs';
 import { render } from '../lib/render.mjs';
@@ -67,6 +68,8 @@ async function main([command, ...rest]) {
       for (const a of apps) console.log(`${LABEL[a.state].padEnd(11)} ${a.path.padEnd(w)}  ${[a.owner, ...a.notes].filter(Boolean).join(' · ')}`.trimEnd());
       const n = (s) => apps.filter((a) => a.state === s).length;
       console.log(`\n${apps.length} ${apps.length === 1 ? 'app' : 'apps'}: ${Object.keys(LABEL).filter(n).map((s) => `${n(s)} ${LABEL[s].toLowerCase()}`).join(', ') || 'none found'}`);
+      const total = totalText(apps.filter((a) => ['orphaned', 'expired'].includes(a.state)));
+      if (total) console.log(`Apps that are orphaned or expired cost ${total}.`);
     }
     return o.strict && apps.some((a) => ['no-card', 'invalid'].includes(a.state)) ? 1 : 0;
   }

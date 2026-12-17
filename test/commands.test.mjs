@@ -3,7 +3,8 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { draft, init, readCategories } from '../lib/init.mjs';
+import { costText, totalText } from '../lib/costs.mjs';
+import { draft, init, readCategories, readCosts } from '../lib/init.mjs';
 import { mayBeServed, webAddress } from '../lib/project.mjs';
 import { render } from '../lib/render.mjs';
 import { expired, nextReview, reviewDue } from '../lib/review.mjs';
@@ -30,6 +31,19 @@ test('an app expires after its last day, but only while it is in use', () => {
   assert.equal(expired(c, '2026-12-18'), true);
   for (const status of ['orphaned', 'retired']) assert.equal(expired({ ...c, status }, '2026-12-18'), false);
   assert.equal(expired({ status: 'active' }, '2026-12-18'), false);
+});
+test('costs are shown as entered, and currencies are never mixed', () => {
+  assert.equal(costText({}), '');
+  assert.equal(costText({ costs: { per_month: 1200.5, currency: 'EUR', hours_per_month: 1 } }), '1,200.5 EUR and 1 hour a month');
+  assert.equal(costText({ costs: { per_month: 0, currency: 'EUR' } }), '0 EUR a month');
+  assert.equal(costText({ costs: { hours_per_month: 2 } }), '2 hours a month');
+  assert.equal(totalText([{ costs: { per_month: 0.1, currency: 'EUR' } }, { costs: { per_month: 0.2, currency: 'EUR' } }, { costs: { per_month: 20, currency: 'USD' } }, { costs: { hours_per_month: 5 } }, {}]), '0.3 EUR and 20 USD a month');
+  assert.equal(totalText([{}]), '');
+});
+test('costs are read only when they are clear', () => {
+  assert.deepEqual(readCosts('45 EUR'), { per_month: 45, currency: 'EUR' });
+  assert.deepEqual(readCosts('12,50eur'), { per_month: 12.5, currency: 'EUR' });
+  for (const x of ['45', 'EUR', '1.200 EUR', '-5 EUR', 'about 45 EUR']) assert.equal(readCosts(x), undefined);
 });
 test('remote addresses lose user names and tokens', () => {
   assert.equal(webAddress('git@github.com:me/app.git'), 'https://github.com/me/app');
@@ -64,10 +78,10 @@ test('scan finds every state and skips parts and installed packages', () => {
 test('init asks, writes a valid card and never overwrites', async () => {
   const root = tree({ 'package.json': JSON.stringify({ name: 'lunch', description: 'Collects lunch orders.', scripts: { dev: 'x' } }), 'CLAUDE.md': '' });
   const out = [], say = (t) => out.push(t);
-  const file = await init(root, { day: '2026-12-17', say, ask: answers('', '', 'Ann', 'a@example.com', 'Ben', 'b@example.com', 'Office', '', 'live', 'active', 'soon', '2027-02-30', '2027-03-31', 'maybe', '1 4', 'y') });
+  const file = await init(root, { day: '2026-12-17', say, ask: answers('', '', 'Ann', 'a@example.com', 'Ben', 'b@example.com', 'Office', '', 'live', 'active', 'soon', '2027-02-30', '2027-03-31', 'cheap', '45 eur', 'maybe', '1 4', 'y') });
   const text = fs.readFileSync(file, 'utf8'), { card: c, errors } = validate(text);
   assert.deepEqual(errors, []);
-  assert.equal(c.expires, '2027-03-31'); assert.match(text, /expires: "2027-03-31"/);
+  assert.deepEqual(c.costs, { per_month: 45, currency: 'EUR' }); assert.equal(c.expires, '2027-03-31'); assert.match(text, /expires: "2027-03-31"/);
   assert.match(text, /appcard: "0\.1"/); assert.match(text, /last_review: "2026-12-17"/);
   assert.deepEqual([c.name, c.purpose, c.deputy.name, c.run.start, c.built_with, c.data.personal_data], ['lunch', 'Collects lunch orders.', 'Ben', 'npm run dev', ['Claude Code'], ['contact', 'financial']]);
   assert.equal('approval' in c || 'compliance' in c || 'if_it_stops' in c, false);
@@ -76,7 +90,7 @@ test('init asks, writes a valid card and never overwrites', async () => {
 });
 test('init writes nothing without a clear yes', async () => {
   const root = tree({ 'package.json': '{}' });
-  assert.equal(await init(root, { say: () => {}, ask: answers('App', 'Does things', 'Ann', 'a@example.com', '', '', '', '', '', 'none', '') }), null);
+  assert.equal(await init(root, { say: () => {}, ask: answers('App', 'Does things', 'Ann', 'a@example.com', '', '', '', '', '', '', 'none', '') }), null);
   assert.deepEqual(fs.readdirSync(root), ['package.json']);
 });
 test('a draft does not guess owner, status or data', () => {

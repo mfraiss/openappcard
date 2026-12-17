@@ -21,6 +21,10 @@ deputy:
 
 users: 4 people
 if_it_stops: Invoices are checked by hand, about 2 more hours a day.
+costs:
+  per_month: 45
+  currency: EUR
+  hours_per_month: 2
 
 status: active
 created: "2026-10-05"

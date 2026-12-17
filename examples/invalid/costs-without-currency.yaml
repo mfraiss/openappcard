@@ -1,0 +1,59 @@
+appcard: "0.1"
+
+name: Invoice Checker
+purpose: Compares supplier invoices with orders and reports differences.
+
+department: Accounting
+category: automation
+
+entity:
+  name: Example Ltd
+  type: corporate
+owner:
+  name: Anna Miller
+  contact: anna@example.com
+maintainer:
+  name: Chris Reed
+  contact: chris@example.com
+deputy:
+  name: Ben Carter
+  contact: ben@example.com
+
+users: 4 people
+if_it_stops: Invoices are checked by hand, about 2 more hours a day.
+costs:
+  per_month: 45
+  hours_per_month: 2
+
+status: active
+created: "2026-10-05"
+last_review: "2026-11-10"
+review_every_months: 6
+
+approval:
+  name: Dana Brooks
+  contact: dana@example.com
+  date: "2026-10-01"
+compliance:
+  checked_by: Eva Stone
+  checked_date: "2026-10-01"
+  nis2: relevant
+  dora: not-relevant
+  cra: not-relevant
+  ai-act: unknown
+  machinery: not-relevant
+  evidence: https://wiki.example.com/invoice-checker
+
+run:
+  start: npm start
+  hosted_on: Vercel
+  url: https://invoices.example.com
+
+data:
+  reads: [ERP, Invoice mailbox]
+  writes: []
+  personal_data: [contact, financial]
+  secrets_in: Vercel Environment
+
+source: https://git.example.com/finance/invoice-checker
+built_with: [Claude Code]

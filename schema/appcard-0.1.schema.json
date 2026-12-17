@@ -247,6 +247,40 @@
       "$ref": "#/$defs/text",
       "description": "What happens if the app is gone tomorrow"
     },
+    "costs": {
+      "type": "object",
+      "description": "What the app costs to keep running, roughly and per month. Entered or confirmed by a person",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "dependentRequired": {
+        "per_month": [
+          "currency"
+        ],
+        "currency": [
+          "per_month"
+        ]
+      },
+      "properties": {
+        "per_month": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Money per month, such as hosting, licences and AI usage"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "Three letters, such as EUR (ISO 4217)"
+        },
+        "hours_per_month": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Time people spend on keeping the app running"
+        }
+      }
+    },
     "created": {
       "$ref": "#/$defs/date"
     },

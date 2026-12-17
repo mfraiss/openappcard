@@ -15,6 +15,9 @@ owner:
 
 users: Everyone in the company
 if_it_stops: Nothing. The party is over.
+costs:
+  per_month: 20
+  currency: EUR
 
 status: active
 created: "2026-06-08"

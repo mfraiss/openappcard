@@ -11,6 +11,9 @@ owner:
   contact: liam@example.com
 
 if_it_stops: Nobody knows for sure. The morning order may depend on it.
+costs:
+  per_month: 80
+  currency: EUR
 
 status: orphaned
 last_review: "2026-08-20"
