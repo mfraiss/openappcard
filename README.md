@@ -284,7 +284,9 @@ The [open questions](spec/SPEC-0.1.md#11-open-questions) at the end of the speci
 
 ## License
 
-Not decided yet. Until then, all rights reserved. "OpenAppCard" is a working title.
+[Apache License 2.0](LICENSE). Use it, change it and build on it, also in commercial products. Your own app cards belong to you.
+
+"OpenAppCard" is a working title. The license does not cover the name and the logo as trademarks.
 
 ---
 
