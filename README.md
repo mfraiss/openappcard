@@ -322,6 +322,8 @@ OpenAppCard is my private open source project. The idea is simple: every app des
 
 [Mario Fraiß-Kollmanitsch on LinkedIn](https://www.linkedin.com/in/mariofraiss/)
 
+If OpenAppCard helps you, you can [buy me a coffee](https://buymeacoffee.com/mariofraiss).
+
 ## Credits
 
 The idea for OpenAppCard started with [an essay by Joe Reis](https://joereis.substack.com/p/the-coming-orphanware-epidemic), who is not involved in this project and has not endorsed it.
