@@ -142,8 +142,6 @@ ok          invoice-checker   Anna Miller
 
 Whatever needs a human comes first. `scan` only reads. It changes nothing and sends nothing anywhere.
 
-Our own first scan covered the project folder of a single person. It found twelve apps. Not one of them had a card.
-
 Want to make it a habit? `openappcard scan --strict` fails if an app has no card or a broken one, so it fits into an automated check. `--json` gives you the result for your own tools.
 
 ## Let your AI assistant do the paperwork
