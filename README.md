@@ -322,7 +322,9 @@ OpenAppCard is my private open source project. The idea is simple: every app des
 
 [Mario Fraiß-Kollmanitsch on LinkedIn](https://www.linkedin.com/in/mariofraiss/)
 
-If OpenAppCard helps you, you can [buy me a coffee](https://buymeacoffee.com/mariofraiss).
+If OpenAppCard helps you:
+
+<a href="https://buymeacoffee.com/mariofraiss"><img src="brand/buy-me-a-coffee.png" alt="Buy me a coffee" width="190"></a>
 
 ## Credits
 
