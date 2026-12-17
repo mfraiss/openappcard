@@ -47,7 +47,7 @@ owner:
   name: Anna Miller
   contact: anna@example.com
 status: active
-last_review: "2026-12-17"
+last_review: "2026-11-10"
 data:
   personal_data: [contact, financial]
 ```
@@ -61,7 +61,7 @@ That's a complete card. It answers the questions everybody asks too late:
 
 Add more when it helps, and the same file becomes a full handover:
 
-<p align="center"><img src="docs/example-card.png" alt="An app card drawn from the file: name, purpose, the people responsible, approval, what happens if it stops, data about people, laws, next review and how to run it" width="620"></p>
+<p align="center"><img src="docs/full-card.png" alt="An app card drawn from the file: name, purpose, the people responsible, approval, what happens if it stops, data about people, laws, next review and how to run it" width="620"></p>
 
 ## Why a file?
 
