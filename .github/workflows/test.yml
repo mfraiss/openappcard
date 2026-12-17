@@ -1,0 +1,37 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [20, 22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+      - name: Install the packed package and run it
+        shell: bash
+        run: |
+          npm pack
+          mkdir ../try && cd ../try
+          npm init -y > /dev/null
+          npm install ../openappcard/openappcard-*.tgz
+          npx openappcard check "$GITHUB_WORKSPACE/examples/valid/full.yaml"
+          ! npx openappcard check "$GITHUB_WORKSPACE/examples/invalid/costs-negative.yaml"
+          mkdir -p apps/one && cp "$GITHUB_WORKSPACE/examples/valid/stock-planner.yaml" apps/one/APPCARD.yaml
+          npx openappcard scan apps | tee out.txt
+          grep -q "ORPHANED" out.txt
+          grep -q "cost 80 EUR a month" out.txt

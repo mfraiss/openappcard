@@ -1,20 +1,34 @@
 {
   "name": "openappcard",
   "version": "0.1.0",
-  "private": true,
-  "description": "A small file that tells people what an app does, who owns it and whether it is still needed.",
+  "description": "One small file, APPCARD.yaml, says what an app does, who answers for it, what it costs and whether it is still needed. An open standard for AI-built apps.",
+  "keywords": [
+    "appcard",
+    "app-inventory",
+    "ai-governance",
+    "vibe-coding",
+    "ai-generated-code",
+    "shadow-it",
+    "ownership",
+    "orphaned",
+    "metadata",
+    "yaml",
+    "json-schema",
+    "cli"
+  ],
+  "homepage": "https://openappcard.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mfraiss/openappcard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mfraiss/openappcard/issues"
+  },
+  "author": "The OpenAppCard authors",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
     "node": ">=20"
-  },
-  "scripts": {
-    "test": "node --test test/*.test.mjs"
-  },
-  "dependencies": {
-    "ajv": "^8.20.0",
-    "ajv-formats": "^3.0.1",
-    "yaml": "^2.9.1"
   },
   "bin": {
     "openappcard": "bin/openappcard.mjs"
@@ -29,5 +43,14 @@
     "schema",
     "spec",
     "NOTICE"
-  ]
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.9.1"
+  }
 }
