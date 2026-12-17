@@ -324,7 +324,7 @@ OpenAppCard is my private open source project. The idea is simple: every app des
 
 If OpenAppCard helps you:
 
-<a href="https://buymeacoffee.com/mariofraiss"><img src="brand/buy-me-a-coffee.png" alt="Buy me a coffee" width="190"></a>
+<a href="https://buymeacoffee.com/mariofraiss"><img src="brand/buy-me-a-coffee.png" alt="Buy me a coffee" width="171"></a>
 
 ## Credits
 
