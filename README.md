@@ -1,71 +1,288 @@
 <p align="center"><img src="brand/banner.svg" alt="OpenAppCard. The open standard for AI-built apps." width="100%"></p>
 
-# OpenAppCard
+<h3 align="center">Built by AI. Owned by a human.</h3>
 
-**Built by AI. Owned by a human.**
+<p align="center">One small file tells everyone what an app does, who answers for it and whether it is still needed.</p>
+
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="spec/SPEC-0.1.md">Specification</a> · <a href="examples/valid/full.yaml">Full example</a> · <a href="#questions">Questions</a></p>
+
+---
+
+## Quick test: which apps run in your company, and who answers for them?
+
+If you can answer that in one minute, you don't need this project. Most people can't, and it is getting harder every week.
+
+An accountant builds an invoice checker over lunch. Sales builds a quote generator. An intern builds the dashboard that the whole management team now opens every Monday. With Claude Code, Codex, Cursor or Lovable, an idea becomes a running app in an afternoon.
+
+**That is wonderful. And then the intern leaves.**
+
+The dashboard keeps running. Nobody knows where. Nobody knows which data it reads, which keys it holds or what breaks if someone turns it off. So nobody touches it. Multiply that by every team and every month, and you have a company full of ghost apps.
+
+| What happens | What it costs you |
+| --- | --- |
+| **Orphaned apps** run on, but nobody is responsible | A failure or a leak, and no one to call |
+| **Forgotten apps** are used by nobody | Hosting bills, and open access to your data |
+| **Duplicate apps** solve the same problem three times | Wasted work, and three different answers |
+| **Invisible apps** never reach IT, legal or data protection | Nasty surprises at the worst moment |
+
+You are not alone with this. In a [Retool survey](https://retool.com/newsroom/retool-extends-enterprise-governance-to-vibe-coded-apps) of 307 CIOs, CTOs and CISOs, 93% were concerned about vibe-coded apps running in production. Only 8% called their governance strong. (Retool sells tools in this area, so read the numbers with that in mind.)
+
+Building apps has become easy. **Keeping track of them has not.**
+
+## The idea: every app gets a card
 
 AI models have model cards. Apps should have app cards.
 
-`APPCARD.yaml` is a small file in the root folder of an app. It says what the app does, who owns it and whether it is still needed. When the person who built it leaves, the card stays.
-
-**Status:** draft 0.1. The name is a working title, and every field may still change.
+Put a file called `APPCARD.yaml` next to the code:
 
 ```yaml
 appcard: "0.1"
-name: Lunch Planner
-purpose: Collects lunch orders for the Graz office.
+name: Invoice Checker
+purpose: Compares supplier invoices with orders and reports differences.
 owner:
   name: Anna Beispiel
   contact: anna@example.com
 status: active
 last_review: "2026-12-17"
 data:
-  personal_data: [contact]
+  personal_data: [contact, financial]
 ```
 
-These seven fields are required. Everything else is optional: deputy, maintainer, legal entity, department, approval, compliance and how to run the app. See [examples/valid/full.yaml](examples/valid/full.yaml).
+That's a complete card. It answers the questions everybody asks too late:
 
-![Example app card](docs/example-card.png)
+- **What is this?**
+- **Who do I call?**
+- **Is anyone still using it?**
+- **Does it touch data about people?**
 
-## What is here
+Add more when it helps, and the same file becomes a full handover:
 
-| Path | Content |
-| --- | --- |
-| [spec/SPEC-0.1.md](spec/SPEC-0.1.md) | The specification |
-| [schema/appcard-0.1.schema.json](schema/appcard-0.1.schema.json) | JSON Schema to check a card |
-| [examples/](examples) | Valid cards, and broken ones for testing |
-| [brand/](brand) | The logo. An open card, closed by a dot: the person who answers for the app |
-| [bin/](bin), [lib/](lib) | The `openappcard` command |
+<p align="center"><img src="docs/example-card.png" alt="An app card drawn from the file: name, purpose, the people responsible, approval, what happens if it stops, data about people, laws, next review and how to run it" width="620"></p>
 
-## Try it
+## Why a file?
 
-Needs Node.js 20 or newer.
+Because a file is hard to lose and easy to understand.
+
+- **It lives with the code.** Copy the app, and the card comes along. Change the app, and the card is right there in the same commit.
+- **Nothing to migrate.** Your apps stay where they are: on Vercel, on a server, on the laptop under Ben's desk.
+- **No account, no server, no lock-in.** It is plain text. If this project disappeared tomorrow, every card would still be readable.
+- **People can read it.** You don't have to be a developer to understand `if_it_stops`.
+- **Machines can check it.** There is a [JSON Schema](schema/appcard-0.1.schema.json), so tools can validate, search and draw cards.
+- **AI can draft it.** The assistant that built the app can read most of the technical answers from the code. A person adds the rest and confirms.
+
+## Meet the dot
+
+The logo is the whole idea in one picture. An app card stays open until a person closes it. That person is the dot.
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="brand/state-active.svg" width="84" alt="Closed card with a dot"><br><b><code>active</code></b><br>In use, and someone answers for it</td>
+<td align="center" width="25%"><img src="brand/state-orphaned.svg" width="84" alt="Open card without a dot"><br><b><code>orphaned</code></b><br>Still running, but the person is missing</td>
+<td align="center" width="25%"><img src="brand/state-draft.svg" width="84" alt="Dashed card"><br><b><code>draft</code></b><br>Being built, nobody depends on it yet</td>
+<td align="center" width="25%"><img src="brand/state-retired.svg" width="84" alt="Pale card"><br><b><code>retired</code></b><br>Switched off, kept as a record</td>
+</tr>
+</table>
+
+Cards don't stay true by themselves. That's why each one carries the date of its last review. After six months, or any period up to twelve that you choose, it is due again. One question is enough: *is everything on this card still correct?*
+
+```mermaid
+flowchart LR
+    draft -- "goes into use" --> active
+    active -- "review confirmed" --> active
+    active -- "owner is gone" --> orphaned
+    orphaned -- "new owner" --> active
+    orphaned -- "nobody takes over" --> retired
+    active -- "no longer needed" --> retired
+```
+
+## Quick start
+
+You need [Node.js](https://nodejs.org) 20 or newer. The package is not on npm yet, so install it from this repository:
 
 ```bash
+git clone https://github.com/mfraiss/openappcard.git
+cd openappcard
 npm install
 npm link
-
-openappcard init            # create a card by answering a few questions
-openappcard check           # check the card in this folder
-openappcard show            # draw the card as a web page
-openappcard scan ~/projects # find apps and show which need attention
 ```
 
-`scan` only reads. `init` suggests what it finds in your files, asks a person for the rest and never overwrites a card. `init --draft` prints the findings without writing anything, which is useful for AI tools.
+Then go to any app of yours:
+
+```bash
+openappcard init     # answer a few questions, get a card
+openappcard check    # is the card valid?
+openappcard show     # see it as a web page
+```
+
+`init` reads what your project already says, such as its name, its start command and where the code is kept, and suggests it. You fill in what only a person can know. It shows you the card before it writes anything, and it never overwrites an existing one.
+
+## Find out what you really have
+
+This is where it gets interesting. Point `scan` at the folder where your projects live:
 
 ```text
-ORPHANED    stock-planner     Ben Muster · specially protected data
+$ openappcard scan ~/projects
+
+ORPHANED    stock-planner    Ben Muster · specially protected data
 NO CARD     old-dashboard
-REVIEW DUE  holiday-planner   Anna Beispiel · since 2026-07-10
-ok          invoice-checker   Anna Beispiel
+REVIEW DUE  holiday-planner  Anna Beispiel · since 2026-07-10
+ok          invoice-checker  Anna Beispiel
 
 4 apps: 1 orphaned, 1 no card, 1 review due, 1 ok
 ```
 
+Whatever needs a human comes first. `scan` only reads. It changes nothing and sends nothing anywhere.
+
+Our own first scan covered the project folder of a single person. It found twelve apps. Not one of them had a card.
+
+Want to make it a habit? `openappcard scan --strict` fails if an app has no card or a broken one, so it fits into an automated check. `--json` gives you the result for your own tools.
+
+## Let your AI assistant do the paperwork
+
+Paste this into Claude Code, Codex or Cursor, in the folder of your app:
+
+```text
+Create an APPCARD.yaml for this app, following
+https://github.com/mfraiss/openappcard/blob/main/spec/SPEC-0.1.md
+
+Read the code and fill in only what you can actually see: name, purpose,
+how it starts, where it runs, which systems it reads from and writes to.
+Leave out what you do not know. Do not guess.
+
+Then ask me for the owner, the status and the kinds of personal data.
+Do not fill in or suggest approval or compliance.
+Never write passwords or keys into the card.
+Show me the card before you save it.
+```
+
+**AI drafts, people decide.** This rule is part of the specification. No tool may change the owner, confirm a review, approve an app or switch one off without a person. Responsibility can't be automated.
+
+## What goes on a card
+
+Seven fields are required. Everything else is optional, so a small tool gets a small card.
+
+| Question | Fields | |
+| --- | --- | --- |
+| What is it? | `appcard`, `name`, `purpose`, `status` | required |
+| Who decides? | `owner`, always one person and never "the team" | required |
+| Is the card still true? | `last_review` | required |
+| Which data about people? | `data.personal_data`, nine plain categories, `[]` for none, `unknown` if nobody has checked | required |
+| How often is it checked? | `review_every_months` | optional |
+| Who else is involved? | `maintainer` repairs, `deputy` steps in, `entity` holds the rights | optional |
+| Where does it belong? | `department`, `category`, `users` | optional |
+| What if it is gone tomorrow? | `if_it_stops`, often the most revealing line on the card | optional |
+| How do I run it? | `run`, `source`, `built_with`, `created`, `data.reads`, `data.writes`, `data.secrets_in` | optional |
+| Who approved it? | `approval` with name, contact and date | optional |
+| Which laws matter? | `compliance` for NIS2, DORA, Cyber Resilience Act, AI Act and Machinery Regulation | optional |
+
+Need something of your own? Every field that starts with `x-` is yours, for example `x-cost-center`. The details are in the [specification](spec/SPEC-0.1.md). It is short, on purpose.
+
+## Who it is for
+
+- **You build with AI.** In three months you will have forgotten how half of it works. Your card won't.
+- **You lead a team.** When someone leaves, you see which apps need a new owner before they become a problem.
+- **You run IT.** You get an inventory without buying a platform, and without forbidding people to build.
+- **You care for security or data protection.** You see which apps touch sensitive data, and you know whom to ask.
+- **You take over someone else's app.** You start with answers instead of archaeology.
+
+## "Can't we just use…"
+
+**…a spreadsheet?** You can, and it beats having nothing. But it lives far away from the code, nobody feels responsible for it, and it is soon out of date.
+
+**…the README?** Keep it. A README explains how an app works, in free text. An app card says who answers for it, in a form that tools can check across a hundred projects.
+
+**…`package.json` or another manifest?** Those tell machines what to install. An app card tells people whom to call.
+
+**…`CODEOWNERS`?** That settles who reviews code changes. It doesn't say what the app is for, which data it uses or whether anyone still needs it.
+
+**…[Backstage](https://backstage.io)?** If you have a platform team and a developer portal, that's a great choice. Its catalog file asks for an owner and a lifecycle, too. App cards are for everyone else, including the accountant with the invoice checker, and the specification describes how the fields map.
+
 ## What a card is not
 
-A card is a statement by its owner. It is not a security check, not a data protection review and no proof that an app complies with a law. The guide to laws in the specification is simplified and not legal advice.
+We would rather promise too little.
+
+- It is a **statement by its owner**, not proof of anything.
+- It is **not a security check** and not a data protection review.
+- It **never says that an app complies with a law**. It only records which laws matter and who looked into it. The guide in the specification is simplified and is not legal advice.
+- It contains names and contacts. **Don't publish it along with your website**, and use a shared address in public repositories.
+
+## Questions
+
+<details>
+<summary><b>Does this only work for apps built with AI?</b></summary>
+<br>
+
+No. It works for any app. AI-built apps simply need it most, because there are so many of them and because the person who built one often isn't a developer.
+</details>
+
+<details>
+<summary><b>Why does the owner have to be one person?</b></summary>
+<br>
+
+Because "the team" doesn't pick up the phone. One name makes it clear who decides. Others can help as `maintainer` and `deputy`.
+</details>
+
+<details>
+<summary><b>What if nobody knows the owner any more?</b></summary>
+<br>
+
+Then you have found an orphaned app, and that is a success. Set the status to `orphaned`, keep the last known owner and look for a new one. If nobody wants it, you have a good reason to switch it off.
+</details>
+
+<details>
+<summary><b>Who keeps the cards up to date?</b></summary>
+<br>
+
+The owner, every six months by default. `scan` shows which reviews are due. Reminders by email or chat don't exist yet.
+</details>
+
+<details>
+<summary><b>Does any data leave my computer?</b></summary>
+<br>
+
+No. All commands work locally, with no telemetry and no network requests.
+</details>
+
+<details>
+<summary><b>Is this a real standard?</b></summary>
+<br>
+
+Not yet, and we won't pretend it is. It is a proposal in version 0.1. It becomes a standard when people use it, argue about it and improve it.
+</details>
+
+## Where we are
+
+This is an early draft. It works, and it will change.
+
+- [x] Specification 0.1 with a JSON Schema
+- [x] Commands to create, check, draw and find cards
+- [x] Examples, including broken cards for testing
+- [ ] Tested on macOS and Linux (so far only on Windows)
+- [ ] Package on npm
+- [ ] Ready-made skill for AI coding assistants
+- [ ] Converter to the Backstage format
+- [ ] Feedback from companies that use it for real
+
+| Path | Content |
+| --- | --- |
+| [spec/](spec) | The specification |
+| [schema/](schema) | JSON Schema to check a card |
+| [examples/](examples) | Valid cards, and broken ones for testing |
+| [bin/](bin), [lib/](lib) | The `openappcard` command |
+| [test/](test) | Tests, run them with `npm test` |
+| [brand/](brand) | Logo and icons |
+
+## Help us get it right
+
+The best contribution is small. **Write a card for one real app of yours and tell us where you got stuck.** Which field was missing? Which question made no sense? One honest attempt helps more than a hundred opinions.
+
+The [open questions](spec/SPEC-0.1.md#11-open-questions) at the end of the specification are a good place to start, too.
 
 ## License
 
-Not decided yet. Until then, all rights reserved.
+Not decided yet. Until then, all rights reserved. "OpenAppCard" is a working title.
+
+---
+
+<p align="center"><img src="brand/state-orphaned.svg" width="64" alt=""></p>
+<p align="center"><b>Somewhere in your company, an app is running that nobody answers for.</b><br>Go and find it.</p>
