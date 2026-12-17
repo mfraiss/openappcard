@@ -1,0 +1,13 @@
+appcard: "0.1"
+name: Lunch Planner
+purpose: Collects lunch orders for the Graz office.
+entity:
+  name: Anna Beispiel
+  type: personal
+owner:
+  name: Anna Beispiel
+  contact: anna@example.com
+status: active
+last_review: "2026-12-17"
+data:
+  personal_data: unknown

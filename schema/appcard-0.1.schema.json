@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenAppCard 0.1 (draft)",
+  "type": "object",
+  "required": [
+    "appcard",
+    "name",
+    "purpose",
+    "owner",
+    "status",
+    "last_review",
+    "data"
+  ],
+  "additionalProperties": false,
+  "patternProperties": {
+    "^x-": {}
+  },
+  "properties": {
+    "appcard": {
+      "const": "0.1",
+      "description": "Version of the specification, in quotes"
+    },
+    "name": {
+      "$ref": "#/$defs/text",
+      "description": "Name people use for the app"
+    },
+    "purpose": {
+      "$ref": "#/$defs/text",
+      "description": "What the app does and for whom"
+    },
+    "owner": {
+      "$ref": "#/$defs/person",
+      "description": "The one person who answers for the app"
+    },
+    "department": {
+      "$ref": "#/$defs/text",
+      "description": "Part of the organisation the app belongs to"
+    },
+    "category": {
+      "enum": [
+        "automation",
+        "dashboard",
+        "data-entry",
+        "assistant",
+        "calculator",
+        "integration",
+        "website",
+        "other"
+      ],
+      "description": "What kind of app it is"
+    },
+    "entity": {
+      "$ref": "#/$defs/entity",
+      "description": "The company or private person the app legally belongs to"
+    },
+    "maintainer": {
+      "$ref": "#/$defs/person",
+      "description": "Who can repair or change the app"
+    },
+    "deputy": {
+      "$ref": "#/$defs/person",
+      "description": "Who takes over if the owner is not available"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "orphaned",
+        "retired"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "name",
+        "contact",
+        "date"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "contact": {
+          "$ref": "#/$defs/text"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "description": "Who approved the app"
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "description": "Which laws matter for the app. Never a statement that the app complies",
+      "properties": {
+        "checked_by": {
+          "$ref": "#/$defs/text"
+        },
+        "checked_date": {
+          "$ref": "#/$defs/date"
+        },
+        "nis2": {
+          "enum": [
+            "relevant",
+            "not-relevant",
+            "unknown"
+          ]
+        },
+        "dora": {
+          "enum": [
+            "relevant",
+            "not-relevant",
+            "unknown"
+          ]
+        },
+        "cra": {
+          "enum": [
+            "relevant",
+            "not-relevant",
+            "unknown"
+          ]
+        },
+        "ai-act": {
+          "enum": [
+            "relevant",
+            "not-relevant",
+            "unknown"
+          ]
+        },
+        "machinery": {
+          "enum": [
+            "relevant",
+            "not-relevant",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "nis2"
+            ],
+            "properties": {
+              "nis2": {
+                "enum": [
+                  "relevant",
+                  "not-relevant"
+                ]
+              }
+            }
+          },
+          {
+            "required": [
+              "dora"
+            ],
+            "properties": {
+              "dora": {
+                "enum": [
+                  "relevant",
+                  "not-relevant"
+                ]
+              }
+            }
+          },
+          {
+            "required": [
+              "cra"
+            ],
+            "properties": {
+              "cra": {
+                "enum": [
+                  "relevant",
+                  "not-relevant"
+                ]
+              }
+            }
+          },
+          {
+            "required": [
+              "ai-act"
+            ],
+            "properties": {
+              "ai-act": {
+                "enum": [
+                  "relevant",
+                  "not-relevant"
+                ]
+              }
+            }
+          },
+          {
+            "required": [
+              "machinery"
+            ],
+            "properties": {
+              "machinery": {
+                "enum": [
+                  "relevant",
+                  "not-relevant"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "checked_by": true,
+          "checked_date": true
+        },
+        "required": [
+          "checked_by",
+          "checked_date"
+        ]
+      }
+    },
+    "last_review": {
+      "$ref": "#/$defs/date",
+      "description": "Day on which a person last confirmed that the card is correct"
+    },
+    "review_every_months": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 6
+    },
+    "users": {
+      "$ref": "#/$defs/text"
+    },
+    "if_it_stops": {
+      "$ref": "#/$defs/text",
+      "description": "What happens if the app is gone tomorrow"
+    },
+    "created": {
+      "$ref": "#/$defs/date"
+    },
+    "source": {
+      "$ref": "#/$defs/text"
+    },
+    "built_with": {
+      "$ref": "#/$defs/list"
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/text"
+        },
+        "hosted_on": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "properties": {
+        "reads": {
+          "$ref": "#/$defs/list"
+        },
+        "writes": {
+          "$ref": "#/$defs/list"
+        },
+        "personal_data": {
+          "description": "Categories of data about people, [] for none, or unknown",
+          "oneOf": [
+            {
+              "const": "unknown"
+            },
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "contact",
+                  "employment",
+                  "customer",
+                  "financial",
+                  "usage",
+                  "location",
+                  "media",
+                  "special",
+                  "other"
+                ]
+              }
+            }
+          ]
+        },
+        "secrets_in": {
+          "$ref": "#/$defs/text",
+          "description": "Where secrets are managed, never the secrets themselves"
+        }
+      },
+      "required": [
+        "personal_data"
+      ]
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "list": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "person": {
+      "type": "object",
+      "required": [
+        "name",
+        "contact"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "contact": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "name",
+        "type"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": {}
+      },
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "type": {
+          "enum": [
+            "corporate",
+            "personal"
+          ]
+        }
+      }
+    }
+  }
+}

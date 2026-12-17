@@ -1,0 +1,11 @@
+appcard: "0.1"
+name: Lunch Planner
+purpose: Collects lunch orders for the Graz office.
+owner:
+  name: Anna Beispiel
+  contact: anna@example.com
+review_every_months: 24
+status: active
+last_review: "2026-12-17"
+data:
+  personal_data: [contact]

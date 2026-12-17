@@ -1,0 +1,61 @@
+appcard: "0.1"
+
+name: Invoice Checker
+purpose: >
+  Vergleicht Lieferantenrechnungen mit
+  Bestellungen und meldet Abweichungen.
+
+department: Buchhaltung
+category: automation
+
+entity:
+  name: Example GmbH
+  type: corporate
+owner:
+  name: Anna Beispiel
+  contact: anna@example.com
+maintainer:
+  name: Chris Technik
+  contact: chris@example.com
+deputy:
+  name: Ben Muster
+  contact: ben@example.com
+
+users: 4 Personen
+if_it_stops: >
+  Rechnungen werden von Hand geprüft,
+  etwa 2 Stunden mehr pro Tag.
+
+status: active
+created: "2026-10-05"
+last_review: "2026-12-17"
+review_every_months: 6
+
+approval:
+  name: Dana Leitung
+  contact: dana@example.com
+  date: "2026-10-01"
+compliance:
+  checked_by: Eva Recht
+  checked_date: "2026-10-01"
+  nis2: relevant
+  dora: not-relevant
+  cra: not-relevant
+  ai-act: unknown
+  machinery: not-relevant
+  evidence: https://wiki.example.com/rechnungspruefer
+
+run:
+  start: npm start
+  hosted_on: Vercel
+  url: https://invoices.example.com
+
+data:
+  reads: [ERP, Rechnungs-Postfach]
+  writes: []
+  personal_data: [contact, financial]
+  secrets_in: Vercel Environment
+
+source: https://git.example.com/finance/invoice-checker
+built_with: [Claude Code]
+x-cost-center: "4711"
