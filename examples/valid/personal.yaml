@@ -1,6 +1,6 @@
 appcard: "0.1"
 name: Lunch Planner
-purpose: Collects lunch orders for the Graz office.
+purpose: Collects lunch orders for the office.
 entity:
   name: Anna Miller
   type: personal

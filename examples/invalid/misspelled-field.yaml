@@ -1,6 +1,6 @@
 appcard: "0.1"
 name: Lunch Planner
-purpos: Collects lunch orders for the Graz office.
+purpos: Collects lunch orders for the office.
 owner:
   name: Anna Miller
   contact: anna@example.com
