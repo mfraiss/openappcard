@@ -22,6 +22,8 @@ An accountant builds an invoice checker over lunch. Sales builds a quote generat
 
 The dashboard keeps running. Nobody knows where. Nobody knows which data it reads, which keys it holds or what breaks if someone turns it off. So nobody touches it. Multiply that by every team and every month, and you have a company full of ghost apps.
 
+Joe Reis calls this **orphanware**: "software that keeps running after meaningful ownership and maintenance capacity have disappeared." The essay [The Coming Orphanware Epidemic](https://joereis.substack.com/p/the-coming-orphanware-epidemic) sparked this project.
+
 | What happens | What it costs you |
 | --- | --- |
 | **Orphaned apps** run on, but nobody is responsible | A failure or a leak, and no one to call |
@@ -89,6 +91,8 @@ The logo is the whole idea in one picture. An app card stays open until a person
 
 Cards don't stay true by themselves. That's why each one carries the date of its last review. After six months, or any period up to twelve that you choose, it is due again. One question is enough: *is everything on this card still correct?*
 
+Some apps are only meant to live for a while, such as the sign-up page for the summer party. Give them an end date with `expires: "2026-08-31"`. Once that day has passed, `scan` lists the app as expired, and the owner decides whether it goes or stays. Nothing is ever switched off automatically.
+
 ```mermaid
 flowchart LR
     draft -- "goes into use" --> active
@@ -129,10 +133,11 @@ $ openappcard scan ~/projects
 
 ORPHANED    stock-planner     Liam Foster
 NO CARD     old-dashboard
+EXPIRED     party-signup      Maya Cole · was needed until 2026-08-31 · specially protected data
 REVIEW DUE  applicant-sorter  Grace Turner · since 2026-09-02 · specially protected data
 ok          invoice-checker   Anna Miller
 
-4 apps: 1 orphaned, 1 no card, 1 review due, 1 ok
+5 apps: 1 orphaned, 1 no card, 1 expired, 1 review due, 1 ok
 ```
 
 Whatever needs a human comes first. `scan` only reads. It changes nothing and sends nothing anywhere.
@@ -172,6 +177,7 @@ Seven fields are required. Everything else is optional, so a small tool gets a s
 | Is the card still true? | `last_review` | required |
 | Which data about people? | `data.personal_data`, nine plain categories, `[]` for none, `unknown` if nobody has checked | required |
 | How often is it checked? | `review_every_months` | optional |
+| Is it only needed for a while? | `expires`, the last day it is meant to be used | optional |
 | Who else is involved? | `maintainer` repairs, `deputy` steps in, `entity` holds the rights | optional |
 | Where does it belong? | `department`, `category`, `users` | optional |
 | What if it is gone tomorrow? | `if_it_stops`, often the most revealing line on the card | optional |
@@ -281,6 +287,10 @@ This is an early draft. It works, and it will change.
 The best contribution is small. **Write a card for one real app of yours and tell us where you got stuck.** Which field was missing? Which question made no sense? One honest attempt helps more than a hundred opinions.
 
 The [open questions](spec/SPEC-0.1.md#11-open-questions) at the end of the specification are a good place to start, too.
+
+## Credits
+
+The idea for OpenAppCard started with [an essay by Joe Reis](https://joereis.substack.com/p/the-coming-orphanware-epidemic), who is not involved in this project and has not endorsed it.
 
 ## License
 

@@ -22,7 +22,7 @@ const HELP = `openappcard: says what an app does, who owns it and whether it is 
       --json                        Print the result as JSON
       --strict                      Fail if an app has no card or an invalid one`;
 
-const LABEL = { orphaned: 'ORPHANED', invalid: 'INVALID', 'no-card': 'NO CARD', 'review-due': 'REVIEW DUE', ok: 'ok', retired: 'retired' };
+const LABEL = { orphaned: 'ORPHANED', invalid: 'INVALID', 'no-card': 'NO CARD', expired: 'EXPIRED', 'review-due': 'REVIEW DUE', ok: 'ok', retired: 'retired' };
 
 function questions() {
   const rl = readline.createInterface({ input: process.stdin }), lines = rl[Symbol.asyncIterator]();

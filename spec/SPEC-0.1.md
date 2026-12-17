@@ -40,6 +40,7 @@ A **date** is a quoted string in the form `"YYYY-MM-DD"` (ISO 8601).
 | `approval` | approval | Who approved the app, with `name`, `contact` and `date`, all required |
 | `compliance` | compliance | Which laws matter for the app, see section 5 |
 | `review_every_months` | number from 1 to 12 | Months between two reviews. Default: 6 |
+| `expires` | date | Last day the app is meant to be used. For apps needed only for a limited time, see section 6 |
 | `users` | string | Who uses the app |
 | `if_it_stops` | string | What happens if the app is gone tomorrow |
 | `created` | date | Day the app was first used |
@@ -118,16 +119,18 @@ The right column is a simplified guide, not legal advice. Data protection is cov
 
 "Review due" is not a status. Tools derive it when more than `review_every_months` months have passed since `last_review` and the status is `draft` or `active`. If the resulting month is shorter, its last day counts.
 
+"Expired" is not a status either. Tools derive it when the day in `expires` has passed and the status is `draft` or `active`. An expired app needs a decision by its owner: switch it off and set it to `retired`, enter a later day, or remove `expires` because the app has become permanent. If an app is both expired and due for review, tools SHOULD show it as expired.
+
 An orphaned app becomes `active` again when a new owner is entered, or it becomes `retired`.
 
 ## 7. Rules for tools
 
-- A tool MUST NOT change `owner`, `status`, `last_review` or `data.personal_data` without a person confirming it.
+- A tool MUST NOT change `owner`, `status`, `last_review`, `expires` or `data.personal_data` without a person confirming it.
 - A tool MUST NOT fill in or suggest `approval` or `compliance`. Only people do.
 - A tool MUST NOT present a card as proof that an app complies with a law.
 - A tool that drafts a card from code MUST leave out what it does not know instead of guessing.
 - A reader MUST ignore fields it does not know. A validator SHOULD report them.
-- A tool MUST NOT switch off an app because of its card.
+- A tool MUST NOT switch off or delete an app because of its card, not even when it has expired.
 
 ## 8. Security and privacy
 
@@ -149,7 +152,7 @@ A card can be converted to a Backstage `catalog-info.yaml`:
 | `status: active` or `orphaned` | `spec.lifecycle: production` |
 | `status: retired` | `spec.lifecycle: deprecated` |
 
-`entity`, `maintainer`, `deputy`, `last_review`, `data.personal_data` and `if_it_stops` have no direct counterpart.
+`entity`, `maintainer`, `deputy`, `last_review`, `expires`, `data.personal_data` and `if_it_stops` have no direct counterpart.
 
 ## 10. Versions
 

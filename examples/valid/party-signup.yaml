@@ -1,0 +1,32 @@
+appcard: "0.1"
+
+name: Summer Party Sign-up
+purpose: Collects who comes to the summer party and what they eat.
+
+department: Office Management
+category: data-entry
+
+entity:
+  name: Example Ltd
+  type: corporate
+owner:
+  name: Maya Cole
+  contact: maya@example.com
+
+users: Everyone in the company
+if_it_stops: Nothing. The party is over.
+
+status: active
+created: "2026-06-08"
+last_review: "2026-07-01"
+expires: "2026-08-31"
+
+run:
+  hosted_on: Vercel
+
+data:
+  reads: []
+  writes: [Sign-up list]
+  personal_data: [contact, special]
+
+built_with: [Lovable]

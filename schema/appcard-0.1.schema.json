@@ -236,6 +236,10 @@
       "maximum": 12,
       "default": 6
     },
+    "expires": {
+      "$ref": "#/$defs/date",
+      "description": "Last day the app is meant to be used, for apps needed only for a limited time"
+    },
     "users": {
       "$ref": "#/$defs/text"
     },
