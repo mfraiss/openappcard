@@ -1,4 +1,8 @@
+<p align="center"><img src="brand/banner.svg" alt="OpenAppCard. The open standard for AI-built apps." width="100%"></p>
+
 # OpenAppCard
+
+**Built by AI. Owned by a human.**
 
 AI models have model cards. Apps should have app cards.
 
@@ -30,6 +34,7 @@ These seven fields are required. Everything else is optional: deputy, maintainer
 | [spec/SPEC-0.1.md](spec/SPEC-0.1.md) | The specification |
 | [schema/appcard-0.1.schema.json](schema/appcard-0.1.schema.json) | JSON Schema to check a card |
 | [examples/](examples) | Valid cards, and broken ones for testing |
+| [brand/](brand) | The logo. An open card, closed by a dot: the person who answers for the app |
 | [bin/](bin), [lib/](lib) | The `openappcard` command |
 
 ## Try it
