@@ -35,6 +35,22 @@ You are not alone with this. In a [Retool survey](https://retool.com/newsroom/re
 
 Building apps has become easy. **Keeping track of them has not.**
 
+## Why a standard, and not one more tool?
+
+OpenAppCard was made to bring order into the sprawl of AI-built apps. It starts on your own computer and works just the same across a whole company.
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>On your own computer</b><br><br>A script from last month, an agent from last week, three dashboards and a prototype you forgot. Some still run, some hold keys, and after a while even you can't say which ones matter.</td>
+<td width="50%" valign="top"><b>In your company</b><br><br>Now multiply that by every team. Apps are built with Claude Code, Cursor, Lovable or Codex and run on many different hosts. Nobody sees all of them, so nobody can take care of them.</td>
+</tr>
+</table>
+
+- **Every tool can use it.** Builders, scanners, portals and AI assistants can all read and write the same small file.
+- **No lock-in.** It is plain text under an open license. No account, no server, no vendor to depend on.
+- **It grows with you.** The same card works for one app on a laptop and for a thousand apps in a company.
+- **It outlives the tools.** Tools come and go. A card stays readable next to the code.
+
 ## The idea: every app gets a card
 
 AI models have model cards. Apps should have app cards.
@@ -297,6 +313,14 @@ This is an early draft. It works, and it will change.
 The best contribution is small. **Write a card for one real app of yours and tell us where you got stuck.** Which field was missing? Which question made no sense? One honest attempt helps more than a hundred opinions.
 
 The [open questions](spec/SPEC-0.1.md#11-open-questions) at the end of the specification are a good place to start, too.
+
+## About the author
+
+**Hi, I'm Mario.** I build a lot with AI, and the problem started on my own laptop: more and more AI-built apps, and no clear idea which ones still mattered. I work with companies on AI every day, and I see the same there, only bigger.
+
+OpenAppCard is my private open source project. The idea is simple: every app deserves a human who answers for it.
+
+[Mario Fraiß-Kollmanitsch on LinkedIn](https://www.linkedin.com/in/mariofraiss/)
 
 ## Credits
 
