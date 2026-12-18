@@ -123,13 +123,16 @@ flowchart LR
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 20 or newer. The package is not on npm yet, so install it from this repository:
+You need [Node.js](https://nodejs.org) 20 or newer. Try it without installing anything:
 
 ```bash
-git clone https://github.com/mfraiss/openappcard.git
-cd openappcard
-npm install
-npm link
+npx openappcard scan ~/projects
+```
+
+Or install it once:
+
+```bash
+npm install -g openappcard
 ```
 
 Then go to any app of yours:
@@ -293,8 +296,8 @@ This is an early draft. It works, and it will change.
 - [x] Specification 0.1 with a JSON Schema
 - [x] Commands to create, check, draw and find cards
 - [x] Examples, including broken cards for testing
-- [ ] Tested on macOS and Linux (so far only on Windows)
-- [ ] Package on npm
+- [x] Tested on Linux, macOS and Windows
+- [x] [Package on npm](https://www.npmjs.com/package/openappcard)
 - [ ] Ready-made skill for AI coding assistants
 - [ ] Converter to the Backstage format
 - [ ] Feedback from companies that use it for real
