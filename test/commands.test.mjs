@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { costText, totalText } from '../lib/costs.mjs';
 import { draft, init, readCategories, readCosts } from '../lib/init.mjs';
-import { mayBeServed, webAddress } from '../lib/project.mjs';
+import { detect, hints, mayBeServed, readmePurpose, webAddress } from '../lib/project.mjs';
 import { render } from '../lib/render.mjs';
 import { expired, nextReview, reviewDue } from '../lib/review.mjs';
 import { scan } from '../lib/scan.mjs';
@@ -92,6 +92,20 @@ test('init writes nothing without a clear yes', async () => {
   const root = tree({ 'package.json': '{}' });
   assert.equal(await init(root, { say: () => {}, ask: answers('App', 'Does things', 'Ann', 'a@example.com', '', '', '', '', '', '', 'none', '') }), null);
   assert.deepEqual(fs.readdirSync(root), ['package.json']);
+});
+test('the purpose comes from the first plain README paragraph, never from badges, lists or code', () => {
+  assert.equal(readmePurpose(tree({ 'README.md': '# Lunch\n\n[![ci](x.svg)](y)\n\nCollects lunch orders for the office. Sends a list at 11:00. Also does more.\n\n- point' })), 'Collects lunch orders for the office. Sends a list at 11:00.');
+  assert.equal(readmePurpose(tree({ 'README.md': '# App\n\n- only a list\n\n```\ncode\n```' })), undefined);
+  assert.equal(readmePurpose(tree({ 'readme.txt': 'Short' })), undefined);
+  assert.equal(readmePurpose(tree({})), undefined);
+  assert.equal(detect(tree({ 'package.json': JSON.stringify({ description: 'From package' }), 'README.md': 'From the readme, long enough.' })).purpose, 'From package');
+});
+test('libraries and files only become hints, never fields', () => {
+  const root = tree({ 'package.json': JSON.stringify({ dependencies: { '@vercel/blob': '1', stripe: '1', react: '1' }, devDependencies: { 'lovable-tagger': '1' } }), '.env.example': '', '.windsurfrules': '' });
+  const h = hints(root), d = detect(root);
+  assert.match(h.join(' '), /Vercel Blob, Stripe/); assert.match(h.join(' '), /secrets_in/);
+  assert.deepEqual(d.built_with, ['Windsurf', 'Lovable']); assert.equal(d.data, undefined);
+  assert.deepEqual(hints(tree({ 'package.json': '{}' })), []);
 });
 test('a draft does not guess owner, status or data', () => {
   const d = draft(tree({ 'index.html': '' }));

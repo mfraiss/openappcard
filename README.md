@@ -143,7 +143,7 @@ openappcard check    # is the card valid?
 openappcard show     # see it as a web page
 ```
 
-`init` reads what your project already says, such as its name, its start command and where the code is kept, and suggests it. You fill in what only a person can know. It shows you the card before it writes anything, and it never overwrites an existing one.
+`init` reads what your project already says, such as its name, its purpose from the README, its start command, the AI tool it was built with and where the code is kept, and suggests it. It also points out what to check, for example a database or a payment service it uses. You fill in what only a person can know. It shows you the card before it writes anything, and it never overwrites an existing one.
 
 ## Find out what you really have
 
