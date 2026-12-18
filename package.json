@@ -1,6 +1,6 @@
 {
   "name": "openappcard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "One small file, APPCARD.yaml, says what an app does, who answers for it, what it costs and whether it is still needed. An open standard for AI-built apps.",
   "keywords": [
     "appcard",
