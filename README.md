@@ -2,11 +2,21 @@
 
 <h3 align="center">Built by AI. Owned by a human.</h3>
 
-<p align="center">One small file tells everyone what an app does, who answers for it and whether it is still needed.</p>
+<h2 align="center">A name tag for every app.</h2>
+
+<p align="center">Whose app is it? What does it cost? Is it still needed?<br>One small file next to the code answers that, and a free tool finds every app without one.<br><i>Like the name on your lunch in the office fridge.</i></p>
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="spec/SPEC-0.1.md">Specification</a> · <a href="examples/valid/full.yaml">Full example</a> · <a href="#questions">Questions</a> · <a href="https://www.npmjs.com/package/openappcard">npm</a></p>
 
 <p align="center"><a href="https://www.npmjs.com/package/openappcard"><img src="https://img.shields.io/npm/v/openappcard?label=npm&color=F6BE2C&labelColor=15201C" alt="Version on npm"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-15201C" alt="License: Apache 2.0"></a></p>
+
+<p align="center"><img src="docs/how-it-works.svg" alt="People build apps with AI. Each app gets a name tag with its owner. Chris leaves, and the Report Bot is shown as having no owner." width="468"></p>
+
+## How it works
+
+1. **Add the name tag.** One small file per app. Your AI assistant fills in most of it.
+2. **Run the scan.** One command checks all your projects: `npx openappcard scan`. It only reads.
+3. **Fix what's missing.** You see which apps have no owner, are overdue or cost money for nothing.
 
 <p align="center"><img src="docs/three-cards.png" alt="Three app cards. Invoice Checker is active, Anna Miller decides, it costs 45 EUR and 2 hours a month, next review 10 May 2027. Applicant Sorter handles specially protected data and its review was due on 2 September 2026. Stock Planner is orphaned: nobody decides, the last known owner is Liam Foster, and it still costs 80 EUR a month." width="100%"></p>
 
@@ -18,11 +28,11 @@
 
 If you can answer that in one minute, you don't need this project. Most people can't, and it is getting harder every week.
 
-An accountant builds an invoice checker over lunch. Sales builds a quote generator. An intern builds the dashboard that the whole management team now opens every Monday. With Claude Code, Codex, Cursor or Lovable, an idea becomes a running app in an afternoon.
+A developer builds an internal dashboard with Claude Code in an afternoon. A team automates its reports with a few scripts. A consultant leaves a small tool running on a server. Most of it is useful, and much of it never reaches IT.
 
-**That is wonderful. And then the intern leaves.**
+**Then the person who built it moves on.**
 
-The dashboard keeps running. Nobody knows where. Nobody knows which data it reads, which keys it holds or what breaks if someone turns it off. So nobody touches it. Multiply that by every team and every month, and you have a company full of ghost apps.
+The tool keeps running. Nobody knows where. Nobody knows which data it reads, which keys it holds or what breaks if someone turns it off. So nobody touches it. Multiply that by every team and every month, and you have a company full of ghost apps.
 
 Joe Reis calls this **orphanware**: "software that keeps running after meaningful ownership and maintenance capacity have disappeared." The essay [The Coming Orphanware Epidemic](https://joereis.substack.com/p/the-coming-orphanware-epidemic) sparked this project.
 
@@ -231,6 +241,15 @@ Need something of your own? Every field that starts with `x-` is yours, for exam
 
 **…[Backstage](https://backstage.io)?** If you have a platform team and a developer portal, that's a great choice. Its catalog file asks for an owner and a lifecycle, too. App cards are for everyone else, including the accountant with the invoice checker, and the specification describes how the fields map.
 
+## Can I trust it?
+
+You should never run a tool on your projects just because a README says so. So here is what it does, and what it doesn't.
+
+- **It only reads.** The scan opens no network connection, sends nothing and changes no file. Cards are only written when you confirm them.
+- **You can read all of it.** 15 small files under the Apache 2.0 license. Every change is visible here.
+- **Tested on every system.** Each change runs through automatic tests on Windows, macOS and Linux.
+- **It is early.** Version 0.1 has no famous customers yet. Try it on your own projects first and tell us what you find.
+
 ## What a card is not
 
 We would rather promise too little.
@@ -241,6 +260,20 @@ We would rather promise too little.
 - It contains names and contacts. **Don't publish it along with your website**, and use a shared address in public repositories.
 
 ## Questions
+
+<details>
+<summary><b>Don't companies forbid people to build their own apps?</b></summary>
+<br>
+
+Many try. But AI makes building so easy that it happens anyway, and forbidding it mostly makes it invisible. A card works just as well for apps that IT builds itself: it gives every app, official or not, an owner and a review date.
+</details>
+
+<details>
+<summary><b>Who is this for?</b></summary>
+<br>
+
+For AI officers and IT, who need an overview of AI-built apps without buying a platform. For teams that hand apps over. And for developers who want to know which of their own projects still run.
+</details>
 
 <details>
 <summary><b>Does this only work for apps built with AI?</b></summary>
