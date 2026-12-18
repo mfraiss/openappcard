@@ -4,7 +4,9 @@
 
 <p align="center">One small file tells everyone what an app does, who answers for it and whether it is still needed.</p>
 
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="spec/SPEC-0.1.md">Specification</a> · <a href="examples/valid/full.yaml">Full example</a> · <a href="#questions">Questions</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="spec/SPEC-0.1.md">Specification</a> · <a href="examples/valid/full.yaml">Full example</a> · <a href="#questions">Questions</a> · <a href="https://www.npmjs.com/package/openappcard">npm</a></p>
+
+<p align="center"><a href="https://www.npmjs.com/package/openappcard"><img src="https://img.shields.io/npm/v/openappcard?label=npm&color=F6BE2C&labelColor=15201C" alt="Version on npm"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-15201C" alt="License: Apache 2.0"></a></p>
 
 <p align="center"><img src="docs/three-cards.png" alt="Three app cards. Invoice Checker is active, Anna Miller decides, it costs 45 EUR and 2 hours a month, next review 10 May 2027. Applicant Sorter handles specially protected data and its review was due on 2 September 2026. Stock Planner is orphaned: nobody decides, the last known owner is Liam Foster, and it still costs 80 EUR a month." width="100%"></p>
 
